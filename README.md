@@ -1,103 +1,100 @@
-根据提供的代码仓库信息，以下是一个基于原始 README 内容并结合标准 README.md 结构的 README.md 文件：
+# Malody to FNF Converter Tool
 
----
+This is a graphical tool for converting Malody chart files (`.mc` or exported `.json` files) into the Friday Night Funkin' (FNF) JSON format. The tool also supports automatic metadata extraction (such as song name, BPM, offset, etc.) from the last special note in the chart.
 
-# Malody 转 FNF 转换工具
+## Key Features
 
-这是一个图形化工具，用于将 Malody 谱面文件（`.mc` 或导出的 `.json` 文件）转换为 Friday Night Funkin' (FNF) 风格的 JSON 格式。该工具还支持自动从谱面的最后一个特殊音符中提取元数据（如歌曲名、BPM、偏移量等）。
+- **Supported File Formats**: Malody `.mc` and `.json` files.
+- **Column Mapping Configuration**: Customize the mapping relationship between Malody note columns and FNF note columns.
+- **Automatic Metadata Extraction**: Extract song name, BPM, and offset from the last special note.
+- **Drag-and-Drop Support** (Optional): Supports dragging and dropping files directly into the interface for quick loading.
+- **Preview Function**: Real-time preview of converted note data and extracted metadata.
+- **JSON Output**: Save the conversion result as a standard FNF JSON file.
 
-## 🛠️ 功能特点
+## Installation Requirements
 
-- **支持文件格式**：Malody 的 `.mc` 和 `.json` 文件。
-- **列映射配置**：自定义 Malody 音符列到 FNF 音符列的映射关系。
-- **元数据自动提取**：从最后一个特殊音符中提取歌曲名、BPM 和偏移量。
-- **拖拽支持**（可选）：支持直接拖拽文件到界面中进行快速加载。
-- **预览功能**：实时预览转换后的音符数据和提取的元数据。
-- **JSON 输出**：将转换结果保存为 FNF 标准的 JSON 格式。
+### Basic Dependencies
 
-## 📦 安装要求
+- Python 3.6 or higher
+- Python's built-in `tkinter` library (usually installed by default)
 
-### 基础依赖
-
-- Python 3.6 或更高版本
-- Python 自带的 `tkinter` 库（通常默认已安装）
-
-### 可选依赖（拖拽支持）
+### Optional Dependencies (for Drag-and-Drop Support)
 
 ```bash
 pip install tkinterdnd2
 ```
 
-## 🚀 使用方法
+## Usage
 
-### 启动程序
+### Starting the Program
 
-运行以下命令启动图形界面：
+Run the following command to start the graphical interface:
 
 ```bash
 python mc2fnf_dnd_with_meta.py
 ```
 
-### 操作步骤
+### Steps
 
-1. **加载文件**：
-   - 点击“打开”按钮选择 `.mc` 或 `.json` 文件。
-   - 或直接将文件拖拽到拖拽区域（需安装 `tkinterdnd2`）。
+1. **Load File**:
+   - Click the "Open" button to select a `.mc` or `.json` file.
+   - Or, drag and drop the file directly into the drop area (requires `tkinterdnd2`).
 
-2. **配置选项**：
-   - 设置音符列的映射关系。
-   - 选择是否忽略最后一个包含元数据的特殊音符。
+2. **Configure Options**:
+   - Set the note column mapping.
+   - Choose whether to ignore the last special note containing metadata.
 
-3. **转换与预览**：
-   - 点击“转换并预览”按钮查看转换结果和元数据。
+3. **Convert and Preview**:
+   - Click the "Convert and Preview" button to view the conversion result and metadata.
 
-4. **保存结果**：
-   - 点击“保存为 JSON”按钮将结果保存为 FNF 格式的 JSON 文件。
+4. **Save Result**:
+   - Click the "Save as JSON" button to save the result as an FNF JSON file.
 
-## 📁 输出文件结构
+## Output File Structure
 
-转换后的 JSON 文件包含以下字段：
+The converted JSON file contains the following fields:
 
-- `song`: 歌曲名称
-- `bpm`: 每分钟节拍数
-- `offset`: 时间偏移量（毫秒）
-- `notes`: 按小节分组的音符数据
-- `gfVersion`, `speed`, `format` 等 FNF 标准字段
+- `song`: Song name
+- `bpm`: Beats per minute
+- `offset`: Time offset (milliseconds)
+- `notes`: Note data grouped by measure
+- Standard FNF fields like `gfVersion`, `speed`, `format`, etc.
 
-## 📌 元数据提取规则
+## Metadata Extraction Rules
 
-- **歌曲名**：依次从 `song`, `music`, `file`, `name` 字段中提取，最后使用文件名作为备选。
-- **BPM**：优先从 `bpm` 字段获取，其次根据音符位置从 BPM 时间线获取。
-- **偏移量**：从 `offset`, `timeOffset`, `ms` 字段中提取，或根据拍数位置计算。
+- **Song Name**: Extracted sequentially from the `song`, `music`, `file`, and `name` fields, with the filename as a fallback.
+- **BPM**: Prioritized from the `bpm` field; otherwise, calculated from the BPM timeline based on note position.
+- **Offset**: Extracted from the `offset`, `timeOffset`, or `ms` fields, or calculated based on beat position.
 
-## ❓ 常见问题
+## Common Issues
 
-**Q: 拖拽功能无法使用？**  
-A: 确保已安装 `tkinterdnd2`：`pip install tkinterdnd2`
+**Q: Drag-and-drop not working?**
+A: Ensure `tkinterdnd2` is installed: `pip install tkinterdnd2`
 
-**Q: 转换后时间不准确？**  
-A: 检查源文件 BPM 设置，或尝试手动调整偏移量。
+**Q: Inaccurate timing after conversion?**
+A: Check the BPM settings in the source file, or try manually adjusting the offset.
 
-**Q: 音符列映射错误？**  
-A: 在转换前检查并调整“列映射”设置。
+**Q: Incorrect note column mapping?**
+A: Check and adjust the "Column Mapping" settings before conversion.
 
-**Q: 元数据提取失败？**  
-A: 确保最后一个音符包含完整的元数据信息。
+**Q: Metadata extraction failed?**
+A: Ensure the last note contains complete metadata.
 
-## ⚠️ 注意事项
+## Important Notes
 
-- 建议在转换前备份原始文件。
-- 转换完成后建议在 FNF 游戏中测试谱面效果。
-- 对于多 BPM 谱面，可能需要手动调整时间线。
+- It is recommended to back up the original files before conversion.
+- After conversion, it is advisable to test the chart in the FNF game.
+- For multi-BPM charts, manual timeline adjustments may be necessary.
 
-## 🧰 技术支持
+## Technical Support
 
-如遇到问题，请检查：
+If you encounter issues, please check:
 
-- Python 环境是否正常
-- 源文件格式是否正确
-- 控制台是否有错误信息输出
+- If the Python environment is functioning correctly
+- If the source file format is correct
+- If there are any error messages output to the console
 
 ---
+This tool greatly simplifies the process of converting Malody charts to the FNF format. The automatic metadata extraction feature, in particular, can significantly reduce manual configuration time.
 
-这个工具极大简化了 Malody 谱面向 FNF 格式的转换流程，特别是自动元数据提取功能可以显著减少手动配置时间。
+
